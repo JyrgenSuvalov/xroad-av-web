@@ -19,6 +19,7 @@ TSA cert from the global configuration (`timestamp.signedBy`). Certs inside the 
 ## Pipeline order
 
 Java builds the token **before** computing the stamped data, so:
+
 1. `parseTimestampToken(container.timestampDer)`: the token parse errors come first.
 2. Stamped data (`getTimestampedData`):
    - batch (`ts-hashchainresult.xml` present): verify the ts hash chain (src/hashchain; any failure →
