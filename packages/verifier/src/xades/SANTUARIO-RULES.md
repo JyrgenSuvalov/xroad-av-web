@@ -75,6 +75,7 @@ CanonicalizationException, KeyResolverException extend XSE (not XSigE).
 ## 3. Manifest / Reference
 
 Manifest ctor (signature/Manifest.java:112-161): registers Manifest Id; refs = ds:Reference element children.
+
 - 0 refs → **`org.w3c.dom.DOMException` (RuntimeException!)** WRONG_DOCUMENT_ERR "xml.WrongContent" (130-137).
 - sv && count > `referenceCount` (default `MAXIMUM_REFERENCE_COUNT = 30`, sysprop
   `org.apache.xml.security.maxReferences`, 58-65) → plain **XSE** "signature.tooManyReferences" (139-143). 31 refs fail; 30 OK.
@@ -82,6 +83,7 @@ Manifest ctor (signature/Manifest.java:112-161): registers Manifest Id; refs = d
 
 Reference objects are created lazily in `verifyReferences` (Manifest.java:307-413) — i.e. only during
 `checkSignatureValue`, AFTER the signature value verified. Reference ctor (signature/Reference.java:242-275):
+
 - Optional first element ds:Transforms → `new Transforms` (0 ds:Transform children → TransformationException);
   sv && >5 transforms (`MAXIMUM_TRANSFORM_COUNT = 5`, :116) → plain XSE "signature.tooManyTransforms".
 - Next element must be ds:DigestMethod else plain XSE "signature.Reference.NoDigestMethod" (262-266).
@@ -96,6 +98,7 @@ Reference.verify() (Reference.java:785-800): (1) `getDigestValue()` decodes Dige
 mismatch → returns false (logged), no exception.
 
 calculateDigest (Reference.java:696-738):
+
 1. `getContentsBeforeTransformation()` (430-444): `ResourceResolver.resolve(perManifestResolvers, ctx)`
    (utils/resolver/ResourceResolver.java): per-manifest resolvers in insertion order (IdResolver, then ASiC),
    **first whose canResolve is true wins — its return value is used even if null**; then global resolvers
@@ -158,6 +161,7 @@ digested; any exception in any reference aborts the whole call. Result = AND of 
 ## 6. checkSignatureValue(cert) — XMLSignature.java:845-919
 
 null cert → XSigE. Then with `pk = cert.getPublicKey()`:
+
 1. `sa.initVerify(pk)` (892) — wrong key type → XSigE (SignatureAlgorithmSpi.java:178-195, InvalidKeyException).
 2. `si.signInOctetStream(bos)` (896) — canonicalize SignedInfo with its CanonicalizationMethod; unknown c14n →
    InvalidCanonicalizerException → wrapped XSigE.
@@ -168,6 +172,7 @@ null cert → XSigE. Then with `pk = cert.getPublicKey()`:
    Catch: XSigE rethrown; other XSE wrapped as XSigE (914-918); RuntimeExceptions escape.
 
 Algorithms (JCA provider: default — X-Road only _appends_ BouncyCastle, so SunRsaSign/SunEC win):
+
 - `xmldsig-more#rsa-sha512` → `Signature.getInstance("SHA512withRSA")` (JCEMapper.java:145-147), standard
   PKCS#1 v1.5. Sun impl throws SignatureException on length ≠ modulus length → XSigE (SignatureBaseRSA.java:102-109).
 - ECDSA (`xmldsig-more#ecdsa-sha*`): `SHA256withECDSA` etc. (DER). SignatureValue must be **raw r||s**;

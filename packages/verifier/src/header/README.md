@@ -59,6 +59,7 @@ interface ParsedMessage {
 }
 ```
 **Verifier contract:**
+
 - `signerError.thrown === true`: Java getSigner throws internal_error "Invalid message" (REST fallback failed, or a SOAP
   response whose service has a blank subsystem). Fail at the signer-derivation step (V3).
 - `signerError.thrown === false`: Java returns null (swallowed SOAP error, SOAP Fault, REST request without X-Road-Client).
@@ -76,6 +77,7 @@ verb, path, query (REST request), status, reason (REST response), requestId, and
 The derived signer ID matched the jar's on real SOAP and REST requests and responses. Unit tests: `test/header/header.test.ts`.
 
 Known deviations (the outcome is internal_error either way; only the cause message differs):
+
 - DOM vs SAX: a handler error before a later well-formedness error → Java swallows it (null), we report invalid_soap → REST → thrown.
 - Integer.parseInt accepts non-ASCII Unicode digits; we accept only ASCII.
 - java.net.URI is emulated only as far as RestRequest needs it (scheme/authority/illegal characters/escapes).

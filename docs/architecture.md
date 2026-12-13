@@ -52,6 +52,7 @@ The verifier is a TypeScript port of X-Road's `asicverifier` 7.8.3. It answers t
 Lower-level helpers: `trust` (X.509, BouncyCastle-style X.500 name matching, WebCrypto signature checks) and `util` (bytes, the `CodedError` / X-Road error-code model).
 
 Some behaviour follows from the order and is intentional parity:
+
 - The timestamp is checked before anything about the signature.
 - With a single signature, changing the client in `message.xml` gives `incorrect_certificate` (S3) rather than `invalid_signature_value` (S4).
 - With a batch signature, an edited attachment gives `ok: true` with that attachment marked `verified: false`, as the jar does. The UI highlights it.

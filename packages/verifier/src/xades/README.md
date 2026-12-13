@@ -14,6 +14,7 @@ The behaviour, with source citations, is in SANTUARIO-RULES.md. Each file lists 
 
 How to compose them: `loadSignatureDocument(xml, { checkSignatureElement })` → `readSignatureModel(sd.signature)`.
 Then run, in order:
+
 1. `checkRequiredReferences`
 2. timestamp: `getSignatureValueBytes(sd)` for non-batch
 3. `isBatchSignature` ? `verifySignatureHashChain` : `checkMessagePartsReferenced`
@@ -22,6 +23,7 @@ Then run, in order:
 6. `verifySignatureValue`
 
 Port deviations (none occur in real X-Road containers):
+
 - SignatureMethods that Santuario knows but we do not implement (DSA, HMAC, rsa-sha224, …) give malformed_signature at load.
 - An exclusive or 1.1 c14n of SignedInfo gives internal_error.
 - Reference Transforms give internal_error.
