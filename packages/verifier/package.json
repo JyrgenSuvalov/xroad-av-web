@@ -16,7 +16,7 @@
   "dependencies": {
     "@xmldom/xmldom": "^0.9.12",
     "asn1js": "^4.1.0",
-    "fflate": "^0.8.3",
+    "fflate": "^0.8.4",
     "pkijs": "^4.0.1"
   },
   "devDependencies": {
